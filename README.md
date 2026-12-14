@@ -128,6 +128,8 @@ node bin/tunnel-deploy.js start  --config examples/minimal/tunnel-deploy.config.
 
 打开生成的 `url.txt` 里的地址，能看到一个展示当前公网 URL 和 Redis 计数的页面；详见
 [`examples/minimal/README.md`](examples/minimal/README.md)。
+本仓库里的 [`examples/minimal/url.txt`](examples/minimal/url.txt) 是最近一次真实运行时由内置发布器
+推送到 GitHub 的演示地址（Cloudflare quick tunnel 临时地址，随时可能失效或变化）。
 
 ## 把 `url.txt` 推到哪里：两种模式
 
