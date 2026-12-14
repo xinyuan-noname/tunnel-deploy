@@ -1,5 +1,7 @@
 # tunnel-deploy
 
+[![test](https://github.com/xinyuan-noname/tunnel-deploy/actions/workflows/test.yml/badge.svg)](https://github.com/xinyuan-noname/tunnel-deploy/actions/workflows/test.yml)
+
 > 把小项目一键跑起来、暴露到公网，并把公网地址自动推送到 GitHub。
 
 `tunnel-deploy` 是从一个真实运行的 `server` 项目里抽出来的进程编排器。它把原来分散在
@@ -425,9 +427,9 @@ process.once('SIGINT', () => supervisor.stop('SIGINT', 0));
 
 ## 排查问题
 
-- **cloudflared 报 `429` / `Tunnelstore request failed`**：Cloudflare 对匿名 quick tunnel 有频率限制。
-  等几分钟再试；或者调大 `restart.delayMs` / `restart.windowMs` 避免短时间反复申请。
-  quick tunnel 本身不保证可用性，正式服务请改用命名隧道。
+- **cloudflared 报 `429` / `Tunnelstore request failed`**：Cloudflare 对匿名 quick tunnel 的创建有频率限制；
+  短时间内反复重启申请可能触发约半小时的冷却。先停一会儿再启动，并调大 `restart.delayMs` / `restart.windowMs`
+  避免短时间反复申请（否则重启次数会在窗口内耗尽而退出）。quick tunnel 本身不保证可用性，正式服务请改用命名隧道。
 - **等待 server 端口超时**：检查 server 是否真的监听在 `tunnel.target` 的端口、是否读取了
   `server.env.PORT`；端口不同就改 `target`，或者写 `server: { command, readyPort: 3000 }`。
   服务不是 TCP 服务时用 `waitForReady: false` 跳过等待。
