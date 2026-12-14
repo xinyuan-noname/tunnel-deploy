@@ -1,5 +1,6 @@
 # tunnel-deploy
 
+[![npm version](https://img.shields.io/npm/v/tunnel-deploy.svg)](https://www.npmjs.com/package/tunnel-deploy)
 [![test](https://github.com/xinyuan-noname/tunnel-deploy/actions/workflows/test.yml/badge.svg)](https://github.com/xinyuan-noname/tunnel-deploy/actions/workflows/test.yml)
 
 > 把小项目一键跑起来、暴露到公网，并把公网地址自动推送到 GitHub。
@@ -57,13 +58,21 @@ sudo apt install redis-server
 
 ## 安装
 
-包还没有发布到 npm registry，可以直接从 GitHub 安装（安装后会有 `tunnel-deploy` / `tdeploy` 命令）：
+```bash
+# 作为项目 devDependency 安装（之后可用 npx tunnel-deploy）
+npm install --save-dev tunnel-deploy
+
+# 或者全局安装
+npm install -g tunnel-deploy
+```
+
+安装后会有 `tunnel-deploy` / `tdeploy` 命令。也可以直接从 GitHub 安装：
 
 ```bash
 npm install --save-dev github:xinyuan-noname/tunnel-deploy
 ```
 
-或者克隆源码，本工具没有任何 npm 依赖：
+或者克隆源码；本工具没有任何第三方 npm 依赖：
 
 ```bash
 git clone git@github.com:xinyuan-noname/tunnel-deploy.git

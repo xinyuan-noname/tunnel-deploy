@@ -11,13 +11,19 @@
     "tunnel-deploy": "bin/tunnel-deploy.js",
     "tdeploy": "bin/tunnel-deploy.js"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "bin",
     "src",
-    "examples",
     "index.d.ts",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "examples/minimal/*.js",
+    "examples/minimal/*.json",
+    "examples/minimal/*.md",
+    "examples/minimal/url.txt"
   ],
   "scripts": {
     "test": "node --test",
