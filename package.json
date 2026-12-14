@@ -1,0 +1,51 @@
+{
+  "name": "tunnel-deploy",
+  "version": "1.0.0",
+  "description": "把 Redis + server + worker + cloudflared 快速隧道 + url.txt 自动推送到 GitHub 这套机制，抽象成小项目也能一键使用的部署工具。",
+  "license": "MIT",
+  "author": "xinyuan-noname",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "types": "index.d.ts",
+  "bin": {
+    "tunnel-deploy": "bin/tunnel-deploy.js",
+    "tdeploy": "bin/tunnel-deploy.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "start:demo": "node bin/tunnel-deploy.js start --config examples/minimal/tunnel-deploy.config.js",
+    "doctor:demo": "node bin/tunnel-deploy.js doctor --config examples/minimal/tunnel-deploy.config.js"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "keywords": [
+    "cloudflared",
+    "cloudflare",
+    "quick-tunnel",
+    "trycloudflare",
+    "tunnel",
+    "tunnel-deploy",
+    "deploy",
+    "redis",
+    "worker",
+    "process-manager",
+    "github",
+    "self-hosted"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xinyuan-noname/tunnel-deploy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xinyuan-noname/tunnel-deploy/issues"
+  },
+  "homepage": "https://github.com/xinyuan-noname/tunnel-deploy#readme"
+}

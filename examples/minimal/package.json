@@ -1,0 +1,11 @@
+{
+  "name": "tunnel-deploy-example-minimal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "tunnel-deploy 最小示例：HTTP 服务 + worker + Redis + cloudflared",
+  "scripts": {
+    "start": "tunnel-deploy start",
+    "deploy": "tunnel-deploy start",
+    "doctor": "tunnel-deploy doctor"
+  }
+}
