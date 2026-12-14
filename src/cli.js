@@ -3,10 +3,12 @@
 const path = require('node:path');
 const pkg = require('../package.json');
 const { loadConfig, ConfigError } = require('./config');
-const { createLogger } = require('./logger');
+const { createLogger, installConsoleGuards } = require('./logger');
 const { DeploySupervisor } = require('./supervisor');
 const { runDoctor } = require('./doctor');
 const { writeConfigTemplate } = require('./template');
+
+installConsoleGuards();
 
 const HELP = `tunnel-deploy ${pkg.version} — 把小项目一键部署到公网
 

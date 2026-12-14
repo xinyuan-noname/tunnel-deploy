@@ -30,9 +30,11 @@ module.exports = {
             enabled: true,
             path: '/health',
             okStatuses: [200],
-            intervalMs: 15000,
-            initialDelayMs: 5000,
-            maxFailures: 3,
+            // 沿用原 server 项目的节奏：30s 检查一次、连续 10 次失败才换隧道。
+            // 新 quick tunnel 的 DNS 可能需要几十秒才生效，别把首次等待/失败阈值设得太小。
+            intervalMs: 30000,
+            initialDelayMs: 30000,
+            maxFailures: 10,
         },
     },
 

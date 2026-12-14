@@ -302,6 +302,8 @@ cloudflared tunnel --url <target> --metrics 127.0.0.1:<metricsPort> --protocol h
 
 行为：拿到公网地址并完成（如果启用了）Git 推送后开始定时检查；一次成功会把失败计数清零；
 连续失败达到 `maxFailures` 时结束 cloudflared，由重启策略重启它，新地址会重新写文件并推送。
+新 quick tunnel 的 DNS 生效可能需要一两分钟，最初几次检查可能 ENOTFOUND；默认 `30s × 10 次`
+留了足够余量。如果调小 `maxFailures` / `intervalMs`，请给 DNS 传播留出时间，否则会误杀刚拿到的隧道。
 旧实现只认可 `200`/`429`；从旧项目迁移时设置 `health: { path: '/test', okStatuses: [200, 429] }`
 即可保持等价。
 

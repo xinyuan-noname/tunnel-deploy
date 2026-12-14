@@ -6,10 +6,43 @@ const util = require('node:util');
 
 const LEVELS = { debug: 10, info: 20, warn: 30, error: 40 };
 
+const guardedStreams = new WeakSet();
+const brokenStreams = new WeakSet();
+
 function formatArgs(args) {
     return args
         .map((arg) => (typeof arg === 'string' ? arg : util.inspect(arg, { depth: 5, colors: false, breakLength: Infinity })))
         .join(' ');
+}
+
+/**
+ * stdout / stderr 是管道时，下游关闭（例如 `| head`、被后台任务管理器切断）会产生 EPIPE。
+ * 给输出流装上 error 监听并记住已损坏的流，日志写入失败不应该让部署进程崩溃或死循环。
+ */
+function guardStream(stream) {
+    if (!stream || typeof stream.on !== 'function' || guardedStreams.has(stream)) return;
+    guardedStreams.add(stream);
+    stream.on('error', () => {
+        brokenStreams.add(stream);
+    });
+}
+
+function installConsoleGuards() {
+    guardStream(process.stdout);
+    guardStream(process.stderr);
+}
+
+function consoleWrite(stream, text) {
+    if (!stream) return;
+    guardStream(stream);
+    if (brokenStreams.has(stream) || stream.destroyed || stream.writableEnded) return;
+    try {
+        stream.write(text, (error) => {
+            if (error) brokenStreams.add(stream);
+        });
+    } catch {
+        brokenStreams.add(stream);
+    }
 }
 
 /**
@@ -27,11 +60,11 @@ function createLogger(options = {}) {
             fs.mkdirSync(path.dirname(file), { recursive: true });
             stream = fs.createWriteStream(file, { flags: 'a' });
             stream.on('error', (error) => {
-                if (consoleEnabled) process.stderr.write(`[tunnel-deploy] 写日志文件失败: ${error.message}\n`);
+                if (consoleEnabled) consoleWrite(process.stderr, `[tunnel-deploy] 写日志文件失败: ${error.message}\n`);
                 stream = null;
             });
         } catch (error) {
-            if (consoleEnabled) process.stderr.write(`[tunnel-deploy] 打开日志文件失败: ${error.message}\n`);
+            if (consoleEnabled) consoleWrite(process.stderr, `[tunnel-deploy] 打开日志文件失败: ${error.message}\n`);
             stream = null;
         }
     }
@@ -48,10 +81,16 @@ function createLogger(options = {}) {
             .map((line) => `${prefix} ${line}`)
             .join('\n');
 
-        if (stream && !closed) stream.write(`${output}\n`);
+        if (stream && !closed) {
+            try {
+                stream.write(`${output}\n`);
+            } catch {
+                stream = null;
+            }
+        }
         if (consoleEnabled) {
-            if (levelName === 'error' || levelName === 'warn') process.stderr.write(`${output}\n`);
-            else process.stdout.write(`${output}\n`);
+            if (levelName === 'error' || levelName === 'warn') consoleWrite(process.stderr, `${output}\n`);
+            else consoleWrite(process.stdout, `${output}\n`);
         }
     }
 
@@ -79,4 +118,4 @@ function createLogger(options = {}) {
     return make(null);
 }
 
-module.exports = { createLogger, LEVELS };
+module.exports = { createLogger, LEVELS, installConsoleGuards };
